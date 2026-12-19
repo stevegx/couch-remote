@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141815">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Couch Remote</title>
+  <link rel="stylesheet" href="/remote.css">
+  <script type="module" src="/remote.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">⌁</span><h1>Couch Remote</h1></div>
+      <span class="connection" id="status" role="status">Σύνδεση…</span>
+    </header>
+
+    <section id="pairing" class="pairing" hidden>
+      <h2>Σύνδεσε το iPhone</h2>
+      <p>Πάτησε «Νέος κωδικός» στο Couch Remote των Windows και πληκτρολόγησε τον κωδικό που εμφανίζεται.</p>
+      <form id="pair-form">
+        <label for="pair-code">Κωδικός σύζευξης</label>
+        <input id="pair-code" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" placeholder="00000000" required>
+        <button type="submit" class="primary">Σύνδεση</button>
+      </form>
+      <p id="pair-error" role="alert"></p>
+    </section>
+
+    <div id="workspace" hidden>
+      <nav class="tabs" aria-label="Χειριστήρια">
+        <button type="button" data-tab="remote" aria-controls="remote" aria-pressed="true">Χειριστήριο</button>
+        <button type="button" data-tab="keyboard" aria-controls="keyboard" aria-pressed="false">Πληκτρολόγιο</button>
+        <button type="button" data-tab="displays" aria-controls="displays" aria-pressed="false">Οθόνες</button>
+      </nav>
+      <p id="notice" role="status" hidden></p>
+
+      <section id="remote" aria-label="Media και touchpad">
+        <div class="section-title media-title">
+          <h2>Media</h2>
+          <div class="media-readout">
+            <span id="media-scope" hidden>Παρασκήνιο</span>
+            <span id="media-source" class="media-source" role="status">Windows Media</span>
+          </div>
+        </div>
+        <div class="media-deck">
+          <div class="media media-playback" role="group" aria-label="Αναπαραγωγή">
+            <button type="button" data-media="back"><b aria-hidden="true">⏮</b><span>Προηγούμενο</span></button>
+            <button type="button" data-media="playPause" class="primary"><b aria-hidden="true">▶ Ⅱ</b><span>Play / Pause</span></button>
+            <button type="button" data-media="forward"><b aria-hidden="true">⏭</b><span>Επόμενο</span></button>
+          </div>
+          <div class="media media-utility" role="group" aria-label="Ένταση και προβολή">
+            <button type="button" data-media="mute"><b aria-hidden="true">◖×</b><span>Σίγαση</span></button>
+            <div class="volume-rocker" role="group" aria-label="Ένταση">
+              <button type="button" data-media="volumeDown" data-repeat aria-label="Μείωση έντασης"><b aria-hidden="true">−</b></button>
+              <span aria-hidden="true">VOL</span>
+              <button type="button" data-media="volumeUp" data-repeat aria-label="Αύξηση έντασης"><b aria-hidden="true">+</b></button>
+            </div>
+            <button type="button" data-media="fullscreen" disabled><b aria-hidden="true">⛶</b><span>Πλήρης οθόνη</span></button>
+          </div>
+        </div>
+        <div class="section-title pad-title">
+          <h2>Touchpad</h2>
+          <button type="button" id="motion-toggle" aria-pressed="false">Ποντίκι με κίνηση</button>
+        </div>
+        <div id="pad" class="pad" aria-label="Επιφάνεια αφής">
+          <div class="pad-center" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span>Πάτημα για κλικ · δύο δάχτυλα για scroll</span>
+        </div>
+        <div class="mouse-buttons">
+          <button type="button" data-mouse="click">Αριστερό κλικ</button>
+          <button type="button" id="drag" aria-pressed="false">Σύρσιμο</button>
+          <button type="button" data-mouse="right">Δεξί κλικ</button>
+        </div>
+        <div id="monitor-jump" class="monitor-jump" hidden>
+          <span>Μετάβαση οθόνης</span>
+          <div id="monitor-buttons" role="group" aria-label="Μετάβαση οθόνης"></div>
+        </div>
+        <p id="motion-status" role="status" hidden></p>
+        <details class="motion-tools">
+          <summary>Ρυθμίσεις κίνησης</summary>
+          <fieldset class="remote-options">
+            <legend>Ενεργοποίηση</legend>
+            <label><input type="radio" name="motion-trigger" value="toggle" checked><span>Διακόπτης</span></label>
+            <label><input type="radio" name="motion-trigger" value="hold"><span>Κράτημα</span></label>
+          </fieldset>
+          <fieldset class="remote-options">
+            <legend>Θέση iPhone</legend>
+            <label><input type="radio" name="motion-grip" value="remote" checked><span>Τηλεκοντρόλ TV</span></label>
+            <label><input type="radio" name="motion-grip" value="upright"><span>Όρθιο</span></label>
+          </fieldset>
+          <div class="motion-settings">
+            <label>Ευαισθησία <input id="motion-speed" type="range" min="8" max="36" value="19"></label>
+            <label><input id="motion-invert-x" type="checkbox"> Αντιστροφή οριζόντια</label>
+            <label><input id="motion-invert-y" type="checkbox"> Αντιστροφή κάθετα</label>
+          </div>
+        </details>
+      </section>
+
+      <section id="keyboard" aria-labelledby="keyboard-title" hidden>
+        <div class="section-title"><h2 id="keyboard-title">Πληκτρολόγιο</h2></div>
+        <form id="text-form" class="text-form">
+          <label for="text-input">Κείμενο</label>
+          <textarea id="text-input" maxlength="1024" rows="2" placeholder="Γράψε ελληνικά ή αγγλικά"></textarea>
+          <button type="submit" class="primary">Αποστολή κειμένου</button>
+        </form>
+        <div class="key-toolbar"><h3>Πλήκτρα Windows</h3><button type="button" id="release">Άφησε τα πλήκτρα</button></div>
+        <div id="key-grid"></div>
+        <details><summary>Αριθμητικό και ειδικά πλήκτρα</summary><div id="numpad"></div></details>
+      </section>
+
+      <section id="displays" aria-labelledby="displays-title" hidden>
+        <div class="section-title"><h2 id="displays-title">Οθόνες</h2><button type="button" id="identify">Αναγνώριση</button></div>
+        <button type="button" id="reset-dimming" hidden>Κατάργηση σκίασης</button>
+        <div id="display-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
