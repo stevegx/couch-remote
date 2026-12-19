@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Couch Remote · Οδηγίες</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.65 system-ui, sans-serif; background: #141815; color: #f0f3e8; }
+    main { max-width: 46rem; margin: 3rem auto; padding: 0 1.2rem 3rem; }
+    h1 { font-size: 2.4rem; letter-spacing: -.05em; margin-bottom: .35rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .45rem; }
+    a { color: #d7ed9f; }
+    li { margin-bottom: .65rem; }
+    code { color: #d7ed9f; overflow-wrap: anywhere; }
+    pre { padding: .8rem; background: #222b23; border-radius: .5rem; overflow: auto; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Couch Remote</h1>
+  <p>Χειριστήριο για Windows 11 με Safari στο iPhone. Το PC μένει ανοιχτό και ξεκλείδωτο.</p>
+  <p>Για αναβάθμιση από την πρώτη έκδοση, κάνε <strong>Έξοδο</strong> από το εικονίδιο δίπλα στο ρολόι και αποσυμπίεσε τα νέα αρχεία στον ίδιο φάκελο εγκατάστασης. Αν ανοίξεις την ίδια διεύθυνση στο ίδιο iPhone, η εφαρμογή χρησιμοποιεί ξανά το υπάρχον πιστοποιητικό και τη σύζευξη που έχεις αποθηκεύσει.</p>
+
+  <h2>Πρώτη σύνδεση</h2>
+  <ol>
+    <li>Αποσυμπίεσε ολόκληρο το ZIP και άνοιξε το <strong>CouchRemote.exe</strong> από τον φάκελο <strong>CouchRemote</strong>. Αν λείπουν runtimes, εγκατέστησε τα <strong>.NET Desktop Runtime 10</strong> και <strong>ASP.NET Core Runtime 10</strong> για Windows x64. [<a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">Λήψεις Microsoft</a>]</li>
+    <li>Βάλε το iPhone στο ίδιο οικιακό δίκτυο με το PC. Στο παράθυρο του PC διάλεξε τη σύνδεση που χρησιμοποιείς, π.χ. Ethernet ή Wi‑Fi.</li>
+    <li>Πάτησε <strong>Πιστοποιητικό iPhone</strong>. Ο φάκελος περιέχει το δημόσιο <code>CouchRemote-CA.cer</code>. Μετέφερε μόνο αυτό το αρχείο στο iPhone με τρόπο που εμπιστεύεσαι, π.χ. μέσω του δικού σου iCloud Drive. Το <code>ca.dpapi</code> είναι το ιδιωτικό κλειδί του PC.</li>
+    <li>Άνοιξε το <code>CouchRemote-CA.cer</code> στο iPhone και εγκατέστησε το προφίλ από τις Ρυθμίσεις. Έπειτα πήγαινε <strong>Ρυθμίσεις → Γενικά → Πληροφορίες → Ρυθμίσεις αξιοπιστίας πιστοποιητικών</strong> και ενεργοποίησε την πλήρη εμπιστοσύνη για το πιστοποιητικό <strong>Couch Remote</strong>. Η ρύθμιση αυτή δίνει στο πιστοποιητικό εμπιστοσύνη SSL/TLS στο iPhone. Επίλεξε το πιστοποιητικό που εξήγαγες από το δικό σου PC. [<a href="https://support.apple.com/en-us/102390">Οδηγός Apple</a>]</li>
+    <li>Στο PC πάτησε <strong>Νέος κωδικός</strong>. Σκάναρε το QR με την κάμερα του iPhone, άνοιξε το Safari και πάτησε <strong>Σύνδεση</strong>. Εναλλακτικά, γράψε τη διεύθυνση του παραθύρου στο Safari και πληκτρολόγησε τον οκταψήφιο κωδικό. Ο κωδικός ισχύει δύο λεπτά και χρησιμοποιείται μία φορά.</li>
+  </ol>
+  <p>Μπορείς να κρατήσεις τη σελίδα ως σελιδοδείκτη. Αν τη βάλεις στην οθόνη αφετηρίας, το iPhone ενδέχεται να ζητήσει νέα σύζευξη για αυτό το άνοιγμα. Το <strong>×</strong> στο παράθυρο Windows κρύβει την εφαρμογή δίπλα στο ρολόι. Από εκεί μπορείς να την ανοίξεις ξανά, να ανακαλέσεις τη σύζευξη ή να βγεις. Αν αλλάξει η IP του PC, κάνε έξοδο, άνοιξε ξανά την εφαρμογή και χρησιμοποίησε το νέο QR.</p>
+
+  <h2>Καθημερινή χρήση</h2>
+  <ul>
+    <li><strong>Media και παρασκήνιο.</strong> Το χειριστήριο δίνει προτεραιότητα στην πηγή που παίζει, ακόμη κι αν άλλο παράθυρο είναι μπροστά. Αν πατήσεις παύση, κρατά την ίδια πηγή για να συνεχίσεις ή να αλλάξεις κομμάτι. Όταν παίζουν πολλές εφαρμογές, προτιμά την ενεργή συνεδρία που επιλέγουν τα Windows. Εάν η εφαρμογή Spotify για Windows δεν εμφανίζεται στις συνεδρίες, το Couch Remote μπορεί να την εντοπίσει από τον ήχο και να στείλει τις εντολές απευθείας στο παράθυρό της χωρίς να το φέρει μπροστά. Τα κουμπιά εμφανίζονται ανάλογα με τις διαθέσιμες εντολές του player. Η πλήρης οθόνη αφορά γνωστούς players στο προσκήνιο. Τα κουμπιά έντασης αφορούν την έξοδο ήχου των Windows. [<a href="https://learn.microsoft.com/en-us/uwp/api/windows.media.control.globalsystemmediatransportcontrolssessionmanager.getsessions">Συνεδρίες Media στα Windows</a>]</li>
+    <li><strong>Touchpad.</strong> Σύρε ένα δάχτυλο για τον κέρσορα και πάτησε ελαφρά για κλικ. Με δύο δάχτυλα προς τα κάτω δίνεις εντολή κύλισης προς τα πάνω, και αντίστροφα. Το <strong>Σύρσιμο</strong> κρατά το αριστερό κουμπί πατημένο μέχρι να πατήσεις ξανά.</li>
+    <li><strong>Πληκτρολόγιο.</strong> Γράψε κείμενο στο iPhone και πάτησε <strong>Αποστολή κειμένου</strong>, ή χρησιμοποίησε τα πλήκτρα Windows. Τα Ctrl, Alt, Shift, Win και AltGr μένουν πατημένα για συνδυασμούς. Πάτησέ τα ξανά ή χρησιμοποίησε το <strong>Άφησε τα πλήκτρα</strong>. Η εφαρμογή τρέχει με τα δικαιώματα του λογαριασμού σου. Τα Windows περιορίζουν το input σε ανυψωμένες εφαρμογές και στο UAC. [<a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput">Microsoft</a>]</li>
+    <li><strong>Οθόνες.</strong> Η <strong>Αναγνώριση</strong> δείχνει αριθμό σε κάθε ενεργή επιφάνεια εργασίας. Η φωτεινότητα υλικού εμφανίζεται όταν η εξωτερική οθόνη απαντά μέσω DDC/CI στη συγκεκριμένη σύνδεση. Η επιλογή <strong>Όλες οι συμβατές οθόνες</strong> εφαρμόζει το ίδιο ποσοστό σε αυτές τις οθόνες. Μπορείς να ελέγξεις αν υπάρχει επιλογή DDC/CI στο φυσικό μενού κάθε monitor. [<a href="https://learn.microsoft.com/en-us/windows/win32/monitor/using-the-low-level-monitor-configuration-functions">Microsoft DDC/CI</a>]</li>
+    <li><strong>Σκίαση λογισμικού.</strong> Όταν η οθόνη δεν ανταποκρίνεται μέσω DDC/CI, εμφανίζεται ρυθμιστής από 25% έως 100%. Στο 100% αφαιρείται η σκίαση. Ο ρυθμιστής σκουραίνει την εικόνα των Windows με ένα διαφανές επίπεδο που αφήνει τα κλικ να περνούν. Η ένταση του οπίσθιου φωτισμού ρυθμίζεται από το φυσικό μενού της οθόνης. Η σκίαση ίσως παρακαμφθεί σε εφαρμογές με αποκλειστικό fullscreen. Σε κατοπτρισμό, εφαρμόζεται στην κοινή επιφάνεια. Για επαναφορά χρησιμοποίησε το <strong>Κατάργηση σκίασης</strong> από το iPhone ή το εικονίδιο δίπλα στο ρολόι. Η σκίαση αφαιρείται όταν αλλάξει η διάταξη των οθονών ή όταν κλείσει η εφαρμογή.</li>
+    <li><strong>Ποντίκι με κίνηση.</strong> Στις <strong>Ρυθμίσεις κίνησης</strong>, ο <strong>Διακόπτης</strong> ανοίγει και κλείνει την κίνηση με ένα πάτημα. Το <strong>Κράτημα</strong> κινεί τον κέρσορα όσο κρατάς πατημένο το κουμπί. Στο πρώτο πάτημα δώσε άδεια στο Safari. Αν έχεις επιλέξει Κράτημα, άφησε το κουμπί μετά την άδεια και κράτησέ το ξανά. Στη θέση <strong>Τηλεκοντρόλ TV</strong>, το πάνω μέρος του iPhone δείχνει προς το monitor και η οθόνη κοιτάζει προς τα πάνω. Στη θέση <strong>Όρθιο</strong>, κράτα το iPhone κάθετα με την οθόνη του προς εσένα. Η κίνηση του κέρσορα ακολουθεί τη διάταξη των Windows. [<a href="https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static">Άδεια προσανατολισμού στο Safari</a>]</li>
+    <li><strong>Σύρσιμο με κίνηση.</strong> Βάλε τον κέρσορα πάνω στο αντικείμενο και πάτησε <strong>Σύρσιμο</strong> μία φορά. Στον Διακόπτη, πάτησε ξανά Σύρσιμο για να αφήσεις το αντικείμενο. Στο Κράτημα, μπορείς πρώτα να ενεργοποιήσεις το Σύρσιμο και μετά να κρατήσεις το κουμπί κίνησης. Όταν το αφήσεις, απελευθερώνεται και το αριστερό κλικ.</li>
+    <li><strong>Μετάβαση οθόνης.</strong> Αν υπάρχουν τουλάχιστον δύο επιφάνειες εργασίας, τα αριθμημένα κουμπιά κάτω από το touchpad μετακινούν τον κέρσορα στο κέντρο της επιλεγμένης οθόνης. Η αρίθμηση είναι η ίδια με την <strong>Αναγνώριση</strong> στην καρτέλα Οθόνες. Αν είχες ενεργό σύρσιμο, το κουμπί το τερματίζει πριν μετακινήσει τον κέρσορα.</li>
+  </ul>
+
+  <h2>Αν το Safari δεν ανοίγει τη διεύθυνση</h2>
+  <p>Επιβεβαίωσε ότι το iPhone είναι στο ίδιο δίκτυο και ότι ο router επιτρέπει τις συνδέσεις μεταξύ συσκευών. Αν τα Windows εμφανίσουν αίτημα για το τείχος προστασίας, επίτρεψε πρόσβαση στο ιδιωτικό οικιακό δίκτυο. Αν χρειαστεί να προσθέσεις κανόνα χειροκίνητα, τρέξε την παρακάτω εντολή σε PowerShell διαχειριστή μέσα από τον φάκελο του <code>CouchRemote.exe</code>. Ο κανόνας αφορά το συγκεκριμένο πρόγραμμα, τη θύρα TCP 8765, το ιδιωτικό προφίλ και το τοπικό υποδίκτυο.</p>
+  <pre><code>New-NetFirewallRule -DisplayName 'Couch Remote (Private LAN)' `
+  -Direction Inbound -Action Allow -Profile Private -Protocol TCP `
+  -LocalPort 8765 -RemoteAddress LocalSubnet `
+  -Program (Resolve-Path .\CouchRemote.exe).Path</code></pre>
+  <p>Για να αφαιρέσεις τον συγκεκριμένο κανόνα, χρησιμοποίησε <code>Remove-NetFirewallRule -DisplayName 'Couch Remote (Private LAN)'</code>. Για να αφαιρέσεις την εμπιστοσύνη στο iPhone, αφαίρεσε το προφίλ Couch Remote από <strong>Ρυθμίσεις → Γενικά → VPN και διαχείριση συσκευών</strong>.</p>
+
+  <h2>Πηγαίος κώδικας</h2>
+  <p>Ο φάκελος <code>Source</code> περιέχει το έργο C#/.NET και τη σελίδα Safari. Για δικό σου build με .NET 10 SDK τρέξε <code>dotnet publish Source/CouchRemote.csproj -c Release -o Build</code>.</p>
+</main>
+</body>
+</html>
