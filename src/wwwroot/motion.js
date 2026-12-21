@@ -107,11 +107,11 @@ export function bindMotionPointer({ send, isConnected, isPadActive, onStop }) {
     window.addEventListener("deviceorientation", receiveOrientation);
     toggle.classList.add("is-held");
     toggle.setAttribute("aria-pressed", "true");
-    showStatus(grip() === "upright" ? "Ενεργό · κράτα το iPhone όρθιο με την οθόνη προς εσένα."
-      : "Ενεργό · δείξε προς το monitor με το πάνω μέρος του iPhone.");
+    showStatus(grip() === "upright" ? "Ενεργό · κράτα το κινητό όρθιο με την οθόνη προς εσένα."
+      : "Ενεργό · δείξε προς το monitor με το πάνω μέρος του κινητού.");
     watchdog = setInterval(() => {
       if (performance.now() - lastSample > 1800)
-        stop("Δεν έφτασαν δεδομένα κίνησης. Έλεγξε την άδεια στο Safari.");
+        stop("Δεν έφτασαν δεδομένα κίνησης. Έλεγξε τους αισθητήρες και τις άδειες του browser.");
     }, 350);
   }
 
@@ -192,7 +192,7 @@ export function bindMotionPointer({ send, isConnected, isPadActive, onStop }) {
     try {
       if (!allowed && typeof DeviceOrientationEvent.requestPermission === "function" &&
           await DeviceOrientationEvent.requestPermission() !== "granted") {
-        showStatus("Το Safari δεν έδωσε πρόσβαση στην κίνηση.");
+        showStatus("Ο browser δεν έδωσε πρόσβαση στην κίνηση.");
         return;
       }
       allowed = true;
@@ -229,7 +229,13 @@ export function bindMotionPointer({ send, isConnected, isPadActive, onStop }) {
   });
 
   toggle.addEventListener("pointerdown", (event) => {
-    if (trigger() !== "hold" || !allowed || active || event.button !== 0 || !canStart())
+    if (trigger() !== "hold" || active || event.button !== 0 || !canStart())
+      return;
+    // Chrome on Android typically exposes orientation without an explicit permission prompt.
+    // Start immediately on the first press in that case.
+    if (!allowed && typeof DeviceOrientationEvent.requestPermission !== "function")
+      allowed = true;
+    if (!allowed)
       return;
     event.preventDefault();
     holdPointer = event.pointerId;
@@ -257,3 +263,4 @@ export function bindMotionPointer({ send, isConnected, isPadActive, onStop }) {
   window.addEventListener("blur", () => { if (active) stop(); });
   return { stop, pause };
 }
+

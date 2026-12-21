@@ -35,7 +35,7 @@ internal sealed class SetupWindow : Form
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), ColumnCount = 1 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         Add(layout, new Label { Text = "Couch Remote", Font = new Font("Segoe UI", 24, FontStyle.Bold), Dock = DockStyle.Fill }, 53);
-        Add(layout, new Label { Text = "Σύνδεσε το iPhone στο ίδιο τοπικό δίκτυο με το PC.", Dock = DockStyle.Fill }, 29);
+        Add(layout, new Label { Text = "Σύνδεσε το κινητό στο ίδιο τοπικό δίκτυο με το PC.", Dock = DockStyle.Fill }, 29);
         interfaces.Dock = DockStyle.Fill;
         interfaces.Items.AddRange(networks);
         Add(layout, interfaces, 38);
@@ -43,14 +43,14 @@ internal sealed class SetupWindow : Form
         Add(layout, url, 37);
         Add(layout, status, 40);
         Add(layout, Row(("Νέος κωδικός", NewCode), ("Αντιγραφή URL", CopyUrl)), 42);
-        Add(layout, Row(("Πιστοποιητικό iPhone", Certificate), ("Αποσύνδεση iPhone", Revoke)), 42);
+        Add(layout, Row(("Πιστοποιητικό κινητού", Certificate), ("Αποσύνδεση κινητού", Revoke)), 42);
         Add(layout, Row(("Οδηγίες", Help), ("Απόκρυψη", Hide)), 42);
         Controls.Add(layout);
 
         var menu = new ContextMenuStrip();
         menu.Items.Add("Άνοιγμα χειριστηρίου", null, (_, _) => Reveal());
         menu.Items.Add("Κατάργηση σκίασης οθονών", null, (_, _) => dimmer.Reset());
-        menu.Items.Add("Αποσύνδεση iPhone", null, (_, _) => Revoke());
+        menu.Items.Add("Αποσύνδεση κινητού", null, (_, _) => Revoke());
         menu.Items.Add("Έξοδος", null, (_, _) => { exit = true; Close(); });
         tray = new NotifyIcon { Icon = Icon, Text = Text, ContextMenuStrip = menu, Visible = true };
         tray.DoubleClick += (_, _) => Reveal();
@@ -121,7 +121,7 @@ internal sealed class SetupWindow : Form
 
     private void RefreshStatus()
     {
-        var paired = host.HasDevice ? "Υπάρχει συζευγμένο iPhone" : "Αναμονή σύζευξης";
+        var paired = host.HasDevice ? "Υπάρχει συζευγμένο κινητό" : "Αναμονή σύζευξης";
         status.Text = interfaces.SelectedItem is null ? "Δεν βρέθηκε ενεργή ιδιωτική διεύθυνση IPv4."
             : code is null ? paired
             : $"Κωδικός {code}   ·   {Math.Max(0, (int)Math.Ceiling((expires - DateTimeOffset.UtcNow).TotalSeconds))} δευτ.";
@@ -168,3 +168,4 @@ internal sealed class SetupWindow : Form
         base.Dispose(disposing);
     }
 }
+
